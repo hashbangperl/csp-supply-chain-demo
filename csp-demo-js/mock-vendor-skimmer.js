@@ -11,7 +11,7 @@
   // Stage 1: Attempt to inject a second-stage external script
   try {
     const s = document.createElement("script");
-    s.src = "https://httpbin.org/status/200?stage=second-stage-loader";
+    s.src = "https://cdn.jsdelivr.net/gh/hashbangperl/csp-supply-chain-demo@main/csp-demo-js/stage2-payload.js";
     s.onload = () => console.warn("[Stage 1 - FAIL] External script loaded (not blocked by script-src).");
     s.onerror = () => console.log("%c[Stage 1 - BLOCKED] External script failed to load.", "color: #16a34a;");
     document.head.appendChild(s);
